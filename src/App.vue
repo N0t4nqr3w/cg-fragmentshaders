@@ -2,6 +2,8 @@
 import { reactive, onMounted } from 'vue';
 
 import { Engine } from '@babylonjs/core/Engines/engine';
+import '@babylonjs/core/Engines/Extensions/engine.dynamicTexture';
+import '@babylonjs/core/Engines/Extensions/engine.videoTexture';
 import { Scene } from '@babylonjs/core/scene';
 import { UniversalCamera } from '@babylonjs/core/Cameras/universalCamera';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
@@ -37,8 +39,9 @@ function createShaderMaterial(shader, scene) {
         attributes: ['position', 'uv'],
         uniforms: ['worldViewProjection'],
         samplers: ['image']
-    });
+    }, false);
     material.backFaceCulling = false;
+    material.allowShaderHotSwapping = false;
     return material;
 }
 
